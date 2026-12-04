@@ -184,6 +184,21 @@ const CAPABILITY_MATRIX: CapabilityMatrixCase[] = [
     thinkTag: "think",
   },
   {
+    modelId: "poolside/laguna-xs-2.1",
+    reasoningModes: ["none", "on"],
+    reasoningCases: [
+      { mode: "none", expectedFields: { chat_template_kwargs: { enable_thinking: false } } },
+      { mode: "on", expectedFields: { chat_template_kwargs: { enable_thinking: true } } },
+      { mode: "high", expectedFields: { chat_template_kwargs: { enable_thinking: true } } },
+    ],
+    reasoningParameterFormat: "chat_template_kwargs",
+    toolCallProtocol: "native-and-text",
+    reasoningRouting: "isolated",
+    contentOnlyMode: "none",
+    contentOnlyRouting: "text",
+    thinkTag: "think",
+  },
+  {
     modelId: "z-ai/glm-5.3-flash",
     reasoningModes: ["low", "high", "max"],
     reasoningCases: [

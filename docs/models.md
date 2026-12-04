@@ -17,6 +17,7 @@ Overview of curated NVIDIA NIM models, capability matrix, model characteristics,
 | **Nemotron 3.5 Super VL** | `Nemotron 3.5 Super VL` | **14** | 1,048,576 | 131,072 | `None`, `Low`, `High` | Yes | Coding, tools, and image input; default vision fallback |
 | **Nemotron 3 Ultra** | `Nemotron 3 Ultra` | **12** | 1,000,000 | 32,768 | `None`, `Medium`, `High` | No | Heavy multi-step reasoning, system design, enterprise docs |
 | **Nemotron 3.5 Lightning** | `Nemotron 3.5 Lightning` | **6** | 1,000,000 | 32,768 | `None`, `Medium`, `High`, `XHigh` | No | Fast agentic turns; default text fallback and summarizer |
+| **Laguna XS 2.1** | `Laguna XS 2.1` | N/A | 262,144 | 65,536 | `None`, `On` | No | Fast 33B/3B-active MoE for agentic coding and terminal workflows |
 
 Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04).
 
@@ -39,6 +40,8 @@ Intelligence Index values are from the Artificial Analysis Intelligence Index v5
 **MiniMax M3.1 Flash.** Native multimodal MoE model (428B total, 23B active) with a 262,144-token context window on NVIDIA NIM, up to 65,536 output tokens, tool calling, and image input. Thinking is adaptive: on trivial turns it can answer directly, and on harder turns it reasons in the Thinking block at the selected effort level (`Low`, `Medium`, `High`, `XHigh`, `Max`).
 
 **Mistral Large 4.** Mistral AI's multimodal MoE model (about 1T total, 49B active) with 1M context shared between input and output. NVIDIA allows up to 262,144 output tokens, so the extension keeps the rest for the conversation. It always reasons, and the reasoning shows in the Thinking block. Reasoning: `Low`, `Medium`, `High` (default); there is no way to switch it off, so `None` uses `Low`. Tool calls, including several in parallel, and image input work natively.
+
+**Laguna XS 2.1.** Poolside's compact 33B/3B-active MoE model for agentic coding and terminal workflows, with a 262,144-token context window, up to 65,536 output tokens, and native tool calling. Text-only; vision requests fail over to `fallback.visionModel`. Reasoning is a binary switch: `None` (off, direct answers) or `On` (default, isolated in the Thinking block).
 
 
 ---

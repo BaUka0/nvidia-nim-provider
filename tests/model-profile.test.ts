@@ -114,6 +114,34 @@ describe("applyReasoningMode", () => {
     expect(getModelAdapter("thinkingmachines/inkling-2-mini")).toBe(adapter);
   });
 
+  it("toggles Laguna XS 2.1 reasoning through chat_template_kwargs.enable_thinking", () => {
+    const adapter = getModelAdapter("poolside/laguna-xs-2.1");
+    const request: NimChatRequest = {
+      model: "poolside/laguna-xs-2.1",
+      messages: [],
+    };
+
+    expect(adapter.supportedReasoningModes).toEqual(["none", "on"]);
+    expect(adapter.getProfile({ toolsEnabled: true })).toMatchObject({
+      defaultTemperature: 1,
+      defaultTopP: 0.95,
+      topPSupported: true,
+      maxTemperature: 1,
+    });
+
+    adapter.applyReasoningMode!(request, "on");
+    expect(request.chat_template_kwargs).toEqual({ enable_thinking: true });
+    expect(request.reasoning_effort).toBeUndefined();
+
+    adapter.applyReasoningMode!(request, "high");
+    expect(request.chat_template_kwargs).toEqual({ enable_thinking: true });
+
+    adapter.applyReasoningMode!(request, "none");
+    expect(request.chat_template_kwargs).toEqual({ enable_thinking: false });
+
+    expect(getModelAdapter("poolside/laguna-s-2.1")).toBe(adapter);
+  });
+
   it("exposes MiniMax M3.1 Flash reasoning effort modes in chat_template_kwargs", () => {
     const adapter = getModelAdapter("minimaxai/minimax-m3.1-flash");
     const request: NimChatRequest = {

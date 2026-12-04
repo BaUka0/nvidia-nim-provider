@@ -5,6 +5,7 @@ import { ModelAdapter, BaseModelAdapter, ModelAdapterCapabilityContract } from "
 import { DeepSeekAdapter } from "./deepseek";
 import { InklingAdapter } from "./inkling";
 import { KimiAdapter } from "./kimi";
+import { LagunaAdapter } from "./laguna";
 import { NemotronAdapter } from "./nemotron";
 import { NemotronLightningAdapter } from "./nemotron-lightning";
 import { NemotronSuperVlAdapter } from "./nemotron-super";
@@ -33,6 +34,7 @@ class DefaultAdapter extends BaseModelAdapter {
 const deepseekAdapter = new DeepSeekAdapter();
 const inklingAdapter = new InklingAdapter();
 const kimiAdapter = new KimiAdapter();
+const lagunaAdapter = new LagunaAdapter();
 const nemotronLightningAdapter = new NemotronLightningAdapter();
 const nemotronSuperVlAdapter = new NemotronSuperVlAdapter();
 const nemotronAdapter = new NemotronAdapter();
@@ -45,6 +47,7 @@ const ADAPTERS_BY_ID: Record<CatalogAdapterId, ModelAdapter> = {
   deepseek: deepseekAdapter,
   inkling: inklingAdapter,
   kimi: kimiAdapter,
+  laguna: lagunaAdapter,
   nemotron: nemotronAdapter,
   "nemotron-super-vl": nemotronSuperVlAdapter,
   "nemotron-lightning": nemotronLightningAdapter,
@@ -59,6 +62,7 @@ const FAMILY_ADAPTERS: ModelAdapter[] = [
   deepseekAdapter,
   inklingAdapter,
   kimiAdapter,
+  lagunaAdapter,
   nemotronLightningAdapter,
   nemotronSuperVlAdapter,
   nemotronAdapter,

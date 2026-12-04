@@ -41,6 +41,7 @@ export type CatalogAdapterId =
   | "deepseek"
   | "inkling"
   | "kimi"
+  | "laguna"
   | "nemotron"
   | "nemotron-super-vl"
   | "nemotron-lightning"
@@ -103,6 +104,14 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     // Hosted probe 2026-11-18: 10 images pass, an 11th anywhere in the
     // history returns 422 "input rejected by content safety screening".
     maxImagesPerRequest: 10,
+  },
+  "poolside/laguna-xs-2.1": {
+    displayName: "Laguna XS 2.1",
+    contextWindow: 262144,
+    maxOutputTokens: 65536,
+    supportsTools: true,
+    supportsVision: false,
+    adapter: "laguna",
   },
   "z-ai/glm-5.3-flash": {
     displayName: "GLM 5.3 Flash",

@@ -19,6 +19,7 @@ jest.mock("../src/api/client", () => ({
 
 const LIGHTNING = "nvidia/nemotron-3.5-lightning-30b-a3b";
 const ULTRA = "nvidia/nemotron-3-ultra-550b-a55b";
+const LAGUNA = "poolside/laguna-xs-2.1";
 const DEFAULTS = { mode: "high", explicit: false };
 
 /** Point `nvidia-nim.reasoning.mode` at a user value, or back to the default. */
@@ -52,9 +53,9 @@ afterEach(() => {
 });
 
 describe("default reasoning mode", () => {
-  it("uses high for every curated model except Lightning, which uses medium", () => {
+  it("uses high for every curated model except Lightning (medium) and Laguna (on)", () => {
     for (const id of Object.keys(MODEL_LIST)) {
-      const expected = id === LIGHTNING ? "medium" : "high";
+      const expected = id === LIGHTNING ? "medium" : id === LAGUNA ? "on" : "high";
       expect([id, resolveDefaultReasoningMode(getModelAdapter(id), DEFAULTS)]).toEqual([
         id,
         expected,
@@ -187,6 +188,9 @@ describe("default reasoning mode", () => {
 describe("internal single-shot calls", () => {
   it("turns reasoning off, or to the lowest effort when the model always thinks", () => {
     expect(withReasoningOff({ model: ULTRA, messages: [] }).chat_template_kwargs).toEqual({
+      enable_thinking: false,
+    });
+    expect(withReasoningOff({ model: LAGUNA, messages: [] }).chat_template_kwargs).toEqual({
       enable_thinking: false,
     });
     expect(withReasoningOff({ model: "z-ai/glm-5.3-flash", messages: [] }).reasoning_effort).toBe(

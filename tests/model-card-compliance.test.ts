@@ -165,6 +165,17 @@ describe("NVIDIA model card compliance", () => {
     expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
   });
 
+  // Laguna XS 2.1 uses chat_template_kwargs.enable_thinking (top-level
+  // reasoning_effort: "none" leaks </think> into content) and caps temperature at 1.
+  it("toggles Laguna XS 2.1 via enable_thinking and clamps temperature to 1", async () => {
+    const prepared = await prepare("poolside/laguna-xs-2.1", { temperature: 1.7 });
+
+    expect(prepared.requestBody.temperature).toBe(1);
+    expect(prepared.requestBody.top_p).toBe(0.95);
+    expect(prepared.requestBody.chat_template_kwargs).toEqual({ enable_thinking: true });
+    expect(prepared.requestBody).not.toHaveProperty("reasoning_effort");
+  });
+
   // On hosted NIM streaming, force_nonempty_content stops the endpoint from
   // splitting reasoning out: the trace and a literal </think> land in content
   // and show up in the chat. Never send it, with or without tools.

@@ -19,7 +19,7 @@ Direct access to NVIDIA NIM reasoning models inside GitHub Copilot Chat. No prox
 
 </div>
 
-NVIDIA provides free API on [build.nvidia.com](https://build.nvidia.com/models). You can run Kimi, Inkling, Nemotron, GLM, Mistral, and MiniMax directly inside Copilot without any monthly provider subscription.
+NVIDIA provides free API on [build.nvidia.com](https://build.nvidia.com/models). You can run Kimi, Inkling, Laguna, Nemotron, GLM, Mistral, and MiniMax directly inside Copilot without any monthly provider subscription.
 
 ---
 
@@ -60,6 +60,7 @@ The extension connects to official NVIDIA NIM endpoints (`https://integrate.api.
 | **Nemotron 3.5 Super VL** | **14** | 1M | `None`, `Low`, `High` | Yes | Yes | Coding, tools, and image input; default vision fallback |
 | **Nemotron 3 Ultra** | **12** | 1M | `None`, `Medium`, `High` | Yes | No | Heavy multi-step reasoning, technical docs |
 | **Nemotron 3.5 Lightning** | **6** | 1M | `None`, `Medium`, `High`, `XHigh` | Yes | No | Fast agentic turns; default text fallback and summarizer |
+| **Laguna XS 2.1** | N/A | 262K | `None`, `On` | Yes | No | Fast 33B/3B-active MoE for agentic coding and terminal workflows |
 
 Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04).
 
