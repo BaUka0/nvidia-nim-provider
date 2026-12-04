@@ -9,12 +9,7 @@ import {
 } from "../shared/constants";
 import { MODEL_LIST, isNormalizedNvidiaModel, NormalizedNvidiaModel } from "../models/catalog";
 import { sniffNimImageMimeType } from "../messages/parts";
-import {
-  getModelAdapter,
-  isReasoningIsolationExpected,
-  resolveReasoningMode,
-  withReasoningOff,
-} from "../models/adapters";
+import { modelAlwaysReasons, withReasoningOff } from "../models/adapters";
 import { NvidiaApiKeyResolver } from "../api/key-resolver";
 import { ConfigManager } from "../shared/config";
 import { createAbortError } from "../shared/cancellation";
@@ -22,16 +17,6 @@ import { httpAttemptsFromConfig } from "../shared/fetch-attempt-budget";
 
 const VISION_MAX_TOKENS = 2000;
 const ALWAYS_REASONING_VISION_MAX_TOKENS = 8192;
-
-function modelAlwaysReasons(modelId: string): boolean {
-  const adapter = getModelAdapter(modelId);
-  const offMode = resolveReasoningMode("none", adapter.supportedReasoningModes);
-  return (
-    isReasoningIsolationExpected(adapter, "none") ||
-    isReasoningIsolationExpected(adapter, offMode) ||
-    adapter === getModelAdapter("stepfun-ai/step-5-preview")
-  );
-}
 
 /**
  * Validate that image_data is a base64 image data URL and return its decoded

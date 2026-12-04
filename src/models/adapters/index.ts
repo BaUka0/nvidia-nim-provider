@@ -1,7 +1,13 @@
 import { BoundedMap } from "../../shared/bounded-map";
 import { NimChatRequest } from "../../types";
 import { CatalogAdapterId, MODEL_LIST } from "../catalog";
-import { ModelAdapter, BaseModelAdapter, ModelAdapterCapabilityContract } from "./base";
+import {
+  ModelAdapter,
+  BaseModelAdapter,
+  ModelAdapterCapabilityContract,
+  isReasoningIsolationExpected,
+  resolveReasoningMode,
+} from "./base";
 import { DeepSeekAdapter } from "./deepseek";
 import { InklingAdapter } from "./inkling";
 import { KimiAdapter } from "./kimi";
@@ -106,6 +112,23 @@ export function getModelAdapter(modelId: string): ModelAdapter {
 export function withReasoningOff(request: NimChatRequest): NimChatRequest {
   getModelAdapter(request.model).applyReasoningMode?.(request, "none");
   return request;
+}
+
+/**
+ * True when the model still generates reasoning tokens even after
+ * {@link withReasoningOff} runs — either because its lowest reasoning mode
+ * still isolates thinking, or because it ignores off switches (Step 5 Preview).
+ * Used to give internal summarization and vision calls a larger `max_tokens`
+ * budget so reasoning does not crowd out the answer.
+ */
+export function modelAlwaysReasons(modelId: string): boolean {
+  const adapter = getModelAdapter(modelId);
+  const offMode = resolveReasoningMode("none", adapter.supportedReasoningModes);
+  return (
+    isReasoningIsolationExpected(adapter, "none") ||
+    isReasoningIsolationExpected(adapter, offMode) ||
+    adapter === stepfunAdapter
+  );
 }
 
 export function getModelCapabilityContract(modelId: string): ModelAdapterCapabilityContract {

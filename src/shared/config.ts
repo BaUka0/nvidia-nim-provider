@@ -307,7 +307,7 @@ export class ConfigManager {
     const rawTopP = config.get<number | null>("generation.topP", null);
     const topP =
       typeof rawTopP === "number" && Number.isFinite(rawTopP)
-        ? Math.max(0, Math.min(1.0, rawTopP))
+        ? Math.max(0.01, Math.min(1.0, rawTopP))
         : null;
 
     const rawMaxTokens = config.get<number | null>("generation.maxOutputTokens", null);

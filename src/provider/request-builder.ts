@@ -463,7 +463,7 @@ export class NimRequestBuilder {
         requestBody,
         "top_p",
         [modelOpts?.top_p, generationConfig.topP, requestProfile.defaultTopP],
-        0,
+        0.01,
         1,
       );
     }

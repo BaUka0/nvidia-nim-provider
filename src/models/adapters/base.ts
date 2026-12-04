@@ -47,8 +47,8 @@ export interface ModelAdapter {
 export const DEFAULT_TEMPERATURE = 1.0;
 export const DEFAULT_TOP_P = 0.95;
 /**
- * Every published NIM API reference for the curated models caps temperature
- * at 1.
+ * Default upper bound for NIM endpoints whose model card caps temperature at 1.
+ * Models that document a wider range (e.g. Inkling 2 Small at 2.0) override this.
  */
 export const DEFAULT_MAX_TEMPERATURE = 1.0;
 

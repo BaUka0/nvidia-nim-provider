@@ -269,6 +269,12 @@ describe("ConfigManager", () => {
       mockStore["generation.topP"] = 1.5;
       expect(ConfigManager.getGenerationConfig().topP).toBe(1.0);
 
+      mockStore["generation.topP"] = 0;
+      expect(ConfigManager.getGenerationConfig().topP).toBe(0.01);
+      expect(
+        packageJson.contributes.configuration.properties["nvidia-nim.generation.topP"].minimum,
+      ).toBe(0.01);
+
       mockStore["generation.maxOutputTokens"] = 50; // below 128 minimum
       expect(ConfigManager.getGenerationConfig().maxOutputTokens).toBeNull();
 

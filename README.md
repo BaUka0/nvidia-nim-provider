@@ -64,7 +64,7 @@ The extension connects to official NVIDIA NIM endpoints (`https://integrate.api.
 
 Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04).
 
-Reasoning is on by default: `High`, or `Medium` on Nemotron 3.5 Lightning. Step 5 Preview always reasons and has no Reasoning Mode. Change it per model with Reasoning Mode in the model picker, or for all models with `nvidia-nim.reasoning.mode`. Copilot agent sessions offer the reasoning level as well; Context Size is available in local chat sessions only.
+Reasoning is on by default: `High`, `Medium` on Nemotron 3.5 Lightning, or `On` on Laguna XS 2.1. Step 5 Preview always reasons and has no Reasoning Mode. Change it per model with Reasoning Mode in the model picker, or for all models with `nvidia-nim.reasoning.mode`. Copilot agent sessions offer the reasoning level as well; Context Size is available in local chat sessions only.
 
 ---
 

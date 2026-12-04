@@ -63,6 +63,11 @@ export interface NvidiaLanguageModelChatInformation extends vscode.LanguageModel
   statusIcon?: vscode.ThemeIcon;
 }
 
+const REASONING_MODE_LABELS: Readonly<Record<string, string>> = {
+  none: "None",
+  xhigh: "XHigh",
+};
+
 /** Picker icon for every curated model; matches the extension's lightning bolt. */
 const MODEL_STATUS_ICON = "zap";
 /** Picker icon for a model with a retirement date. */
@@ -265,8 +270,8 @@ export class NvidiaModelDiscoveryService {
 
       if (adapter.applyReasoningMode && (adapter.supportedReasoningModes?.length ?? 0) > 0) {
         const enumValues = adapter.supportedReasoningModes ?? [];
-        const enumItemLabels = enumValues.map((v) =>
-          v === "none" ? "None" : v.charAt(0).toUpperCase() + v.slice(1),
+        const enumItemLabels = enumValues.map(
+          (v) => REASONING_MODE_LABELS[v] ?? v.charAt(0).toUpperCase() + v.slice(1),
         );
 
         // `reasoningEffort` is the key VS Code's agent host reads to offer an

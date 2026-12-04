@@ -98,6 +98,12 @@ describe("NVIDIA model card compliance", () => {
     expect(prepared.requestBody.top_p).toBe(0.95);
   });
 
+  it("clamps top_p above zero so NIM exclusiveMinimum validation never fails", async () => {
+    const prepared = await prepare("thinkingmachines/inkling-2-small", { topP: 0 });
+
+    expect(prepared.requestBody.top_p).toBe(0.01);
+  });
+
   // Mistral's chat template answers a trailing assistant message with a bare
   // HTTP 400 unless the request asks vLLM to continue it.
   it("marks a host assistant prefill for continuation on Mistral Large 4", async () => {

@@ -50,14 +50,14 @@ Intelligence Index values are from the Artificial Analysis Intelligence Index v5
 
 ### Collapsible Thinking Blocks
 
-DeepSeek V4, Nemotron 3.5 Super VL, and GLM 5.3 Flash produce an internal stream of logical thought before the final answer. The extension filters `<thought>`, `<think>`, and `[THINK]` tags and renders them via VS Code's `LanguageModelThinkingPart`. In Copilot Chat you see a collapsible **Thinking...** bar; click to expand and read the step-by-step reasoning, or leave it collapsed to focus on the response.
+Curated reasoning models (such as Kimi K3.1 Pro, Inkling 2 Small, Nemotron 3.5 Super VL, and GLM 5.3 Flash) produce an internal stream of logical thought before the final answer. The extension filters `<thought>`, `<think>`, `<mm:think>`, and `[THINK]` tags and renders them via VS Code's `LanguageModelThinkingPart`. In Copilot Chat you see a collapsible **Thinking...** bar; click to expand and read the step-by-step reasoning, or leave it collapsed to focus on the response.
 
 ### Controlling Reasoning Effort
 
-Reasoning is on by default: `High` for every model except Nemotron 3.5 Lightning, which uses `Medium`. You can change it in two ways:
+Reasoning is on by default: `High` for most models, `Medium` on Nemotron 3.5 Lightning, and `On` on Laguna XS 2.1. You can change it in two ways:
 
 1. Per model: choose **Reasoning Mode** next to the model in the Copilot model picker. This choice wins over the setting.
 2. As the default for all models: `nvidia-nim.reasoning.mode` in the VS Code Settings UI or `settings.json`. It becomes the preselected Reasoning Mode in the picker. A model without that mode uses its closest one, and once you set it, it applies to Lightning too.
 
-Summaries of long conversations and image analysis always run with reasoning off, so their short replies are not used up by thinking. Step 5 Preview is the exception: it always reasons, so it is a poor choice for `nvidia-nim.context.summarizationModel`.
+Summaries of long conversations and image analysis run with reasoning off whenever the model supports it, so their short replies are not used up by thinking. Models that cannot switch reasoning off completely (Step 5 Preview, Mistral Large 4, MiniMax M3.1 Flash, and Inkling 2 Small) automatically get a larger output budget for those calls, though models that can turn reasoning off (like Nemotron 3.5 Lightning or Laguna XS 2.1) stay faster choices for `nvidia-nim.context.summarizationModel`.
 

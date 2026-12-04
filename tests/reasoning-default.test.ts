@@ -3,6 +3,7 @@ import { chatCompletion } from "../src/api/client";
 import { ReasoningStreamRouter } from "../src/messages/reasoning-router";
 import {
   getModelAdapter,
+  modelAlwaysReasons,
   resolveDefaultReasoningMode,
   withReasoningOff,
 } from "../src/models/adapters";
@@ -165,6 +166,17 @@ describe("default reasoning mode", () => {
       });
     });
 
+    it("formats xhigh as XHigh in the model picker labels", () => {
+      const discovery = new NvidiaModelDiscoveryService(makeSecrets(), "test-ua");
+      const id = "thinkingmachines/inkling-2-small";
+      const model: NormalizedNvidiaModel = { id, ...MODEL_LIST[id] };
+      const reasoning = discovery.mapToChatInformation([model])[0].configurationSchema?.properties
+        .reasoningEffort;
+
+      expect(reasoning?.enum).toEqual(["low", "medium", "high", "xhigh", "max"]);
+      expect(reasoning?.enumItemLabels).toEqual(["Low", "Medium", "High", "XHigh", "Max"]);
+    });
+
     it("applies reasoningEffort sent by the picker or the agent host", async () => {
       const prepared = await prepareWith({ reasoningEffort: "none" });
       expect(prepared.requestBody.chat_template_kwargs).toEqual({ enable_thinking: false });
@@ -203,6 +215,17 @@ describe("internal single-shot calls", () => {
       model: "unknown/model",
       messages: [],
     });
+  });
+
+  it("identifies models that still reason after reasoning is turned off", () => {
+    expect(modelAlwaysReasons("stepfun-ai/step-5-preview")).toBe(true);
+    expect(modelAlwaysReasons("mistralai/mistral-large-4-1t-a52b")).toBe(true);
+    expect(modelAlwaysReasons("minimaxai/minimax-m3.1-flash")).toBe(true);
+    expect(modelAlwaysReasons("thinkingmachines/inkling-2-small")).toBe(true);
+
+    expect(modelAlwaysReasons(LIGHTNING)).toBe(false);
+    expect(modelAlwaysReasons("moonshotai/kimi-k3.1-pro")).toBe(false);
+    expect(modelAlwaysReasons(LAGUNA)).toBe(false);
   });
 
   it("sends the summarization request with reasoning off", async () => {

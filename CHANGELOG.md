@@ -9,6 +9,11 @@ What changed for Copilot Chat users. Contributor notes live in `CHANGELOG.dev.md
 - Inkling 2 Small from Thinking Machines Lab is in the model picker: 1M context, up to 131,072 output tokens, tool calling, and image input. Reasoning effort can be `Low`, `Medium`, `High`, `XHigh`, or `Max` (`None` maps to `Low`). NVIDIA accepts up to 4 images per conversation for it, so older images past that are replaced with a short note instead of failing the request. It can also be picked as a backup, vision backup, or summarization model.
 - Laguna XS 2.1 from Poolside is in the model picker: 262K context, up to 65,536 output tokens, and tool calling (text-only; image prompts fail over to your vision backup model). Reasoning can be switched between `None` (off) and `On`. It can also be picked as a backup or summarization model.
 
+### Fixed
+
+- The `XHigh` reasoning mode now displays as `XHigh` in the model picker instead of `Xhigh`.
+- Setting `nvidia-nim.generation.topP` to `0` in the Settings UI or `settings.json` is now clamped to `0.01` instead of being rejected by NVIDIA NIM.
+
 ## [1.13.1] - 2026-11-25
 
 ### Removed

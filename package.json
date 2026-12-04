@@ -291,7 +291,7 @@
             "null"
           ],
           "default": null,
-          "minimum": 0,
+          "minimum": 0.01,
           "maximum": 1,
           "description": "Override Top-P sampling parameter (null uses model default)."
         },
