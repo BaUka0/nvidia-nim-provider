@@ -9,6 +9,7 @@ Overview of curated NVIDIA NIM models, capability matrix, model characteristics,
 | Model | Picker Name | Intelligence Index | Context Limit | Max Output | Reasoning Modes | Vision | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
 | **Kimi K3.1 Pro** | `Kimi K3.1 Pro` | **46** | 1,048,576 | 65,536 | `None`, `Low`, `High`, `Max` | Yes | Long-context agentic coding, repo-scale reasoning, image input |
+| **Inkling 2 Small** | `Inkling 2 Small` | **31** | 1,048,576 | 131,072 | `Low` to `Max` | Yes | Multimodal MoE for long-horizon agentic coding, reasoning, and tool use |
 | **MiniMax M3.1 Flash** | `MiniMax M3.1 Flash` | **29** | 262,144 | 65,536 | `Low` to `Max` | Yes | Fast multimodal MoE for agentic coding and visual input |
 | **Step 5 Preview** | `Step 5 Preview` | **29** | 1,048,576 | 262,144 | Always on | Yes | StepFun preview with tools and image input |
 | **GLM 5.3 Flash** | `GLM 5.3 Flash` | **28** | 1,048,576 | 131,072 | `Low`, `High`, `Max` | Yes | Fast multimodal reasoning, code generation, instant response in `Low` |
@@ -17,13 +18,15 @@ Overview of curated NVIDIA NIM models, capability matrix, model characteristics,
 | **Nemotron 3 Ultra** | `Nemotron 3 Ultra` | **12** | 1,000,000 | 32,768 | `None`, `Medium`, `High` | No | Heavy multi-step reasoning, system design, enterprise docs |
 | **Nemotron 3.5 Lightning** | `Nemotron 3.5 Lightning` | **6** | 1,000,000 | 32,768 | `None`, `Medium`, `High`, `XHigh` | No | Fast agentic turns; default text fallback and summarizer |
 
-Intelligence Index values are from the Artificial Analysis Intelligence Index v5.0.1 (checked 2026-11-07).
+Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04).
 
 ---
 
 ## Per-Model Notes
 
 **Kimi K3.1 Pro.** Moonshot AI's successor to Kimi K3: a 2.8T/104B-active MoE with 1M context, tool calling, and image input. The extension caps output at 65,536 tokens. Reasoning shows in the Thinking block. Reasoning: `None` (off), `Low`, `High`, `Max`. NVIDIA accepts up to 10 images per conversation, so older images past that are replaced with a short note.
+
+**Inkling 2 Small.** Thinking Machines Lab's multimodal MoE model (594B total, 17B active) with 1M context, up to 131,072 output tokens, tool calling, and image input. Reasoning shows in the Thinking block at the selected effort level (`Low`, `Medium`, `High`, `XHigh`, `Max`; default `High`). Because the model still reasons on system-prompted and tool turns even when told not to, `None` maps to `Low`. NVIDIA accepts up to 4 images per conversation, so older images past that are replaced with a short note.
 
 **GLM 5.3 Flash.** Fast multimodal reasoning model with 1M context and up to 131,072 output tokens. Reasoning: `Low` (instant answer), `High`, `Max`.
 

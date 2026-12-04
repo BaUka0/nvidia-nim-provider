@@ -83,6 +83,37 @@ describe("applyReasoningMode", () => {
     expect(request.reasoning_effort).toBe("none");
   });
 
+  it("exposes Inkling 2 Small reasoning effort modes and documented sampling limits", () => {
+    const adapter = getModelAdapter("thinkingmachines/inkling-2-small");
+    const request: NimChatRequest = {
+      model: "thinkingmachines/inkling-2-small",
+      messages: [],
+    };
+
+    expect(adapter.supportedReasoningModes).toEqual(["low", "medium", "high", "xhigh", "max"]);
+    expect(adapter.getProfile({ toolsEnabled: true })).toMatchObject({
+      defaultTemperature: 1,
+      defaultTopP: 1,
+      topPSupported: true,
+      maxTemperature: 2,
+    });
+
+    adapter.applyReasoningMode!(request, "medium");
+    expect(request.reasoning_effort).toBe("medium");
+    expect(request.chat_template_kwargs).toBeUndefined();
+
+    adapter.applyReasoningMode!(request, "xhigh");
+    expect(request.reasoning_effort).toBe("xhigh");
+
+    adapter.applyReasoningMode!(request, "max");
+    expect(request.reasoning_effort).toBe("max");
+
+    adapter.applyReasoningMode!(request, "none");
+    expect(request.reasoning_effort).toBe("low");
+
+    expect(getModelAdapter("thinkingmachines/inkling-2-mini")).toBe(adapter);
+  });
+
   it("exposes MiniMax M3.1 Flash reasoning effort modes in chat_template_kwargs", () => {
     const adapter = getModelAdapter("minimaxai/minimax-m3.1-flash");
     const request: NimChatRequest = {

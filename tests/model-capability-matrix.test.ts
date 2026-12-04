@@ -210,6 +210,23 @@ const CAPABILITY_MATRIX: CapabilityMatrixCase[] = [
     contentOnlyRouting: "text",
     thinkTag: "think",
   },
+  {
+    modelId: "thinkingmachines/inkling-2-small",
+    reasoningModes: ["low", "medium", "high", "xhigh", "max"],
+    reasoningCases: [
+      { mode: "none", expectedFields: { reasoning_effort: "low" } },
+      ...["low", "medium", "high", "xhigh", "max"].map((mode) => ({
+        mode,
+        expectedFields: { reasoning_effort: mode },
+      })),
+    ],
+    reasoningParameterFormat: "reasoning_effort",
+    toolCallProtocol: "native-and-text",
+    reasoningRouting: "isolated",
+    contentOnlyMode: "low",
+    contentOnlyRouting: "text",
+    thinkTag: "think",
+  },
 ];
 
 function getReasoningFields(request: NimChatRequest): Record<string, unknown> {

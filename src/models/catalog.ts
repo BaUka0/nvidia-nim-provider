@@ -39,6 +39,7 @@ export interface NvidiaModelCatalogEntry {
 
 export type CatalogAdapterId =
   | "deepseek"
+  | "inkling"
   | "kimi"
   | "nemotron"
   | "nemotron-super-vl"
@@ -119,6 +120,17 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     supportsVision: true,
     adapter: "stepfun",
     maxImagesPerRequest: 8,
+  },
+  "thinkingmachines/inkling-2-small": {
+    displayName: "Inkling 2 Small",
+    contextWindow: 1048576,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: true,
+    adapter: "inkling",
+    // Hosted probe 2026-12-04: 4 images pass (single-turn and across history),
+    // a 5th returns 422 "input rejected by content safety screening".
+    maxImagesPerRequest: 4,
   },
 };
 

@@ -2,6 +2,12 @@
 
 Technical notes for contributors. User-facing notes live in `CHANGELOG.md`. Issue references belong here.
 
+## [Unreleased]
+
+### Added
+
+- **Inkling 2 Small (`src/models/catalog.ts`, `src/models/adapters/inkling.ts`, `src/models/adapters/index.ts`, `package.json`, `scripts/nim-models-probe.mjs`, `src/shared/constants.ts`, `README.md`, `docs/models.md`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `tests/model-capability-matrix.test.ts`, `tests/model-profile.test.ts`, `tests/model-card-compliance.test.ts`).** Added `thinkingmachines/inkling-2-small` to `MODEL_LIST` with new `InklingAdapter` (`inkling` `CatalogAdapterId` and family regex `/(^|[\/_-])inkling([\/_-]|$)/i`): `contextWindow` 1,048,576, `maxOutputTokens` 131,072 (matching the `build.nvidia.com` schema maximum), tools, vision, `maxImagesPerRequest` 4, `defaultTopP` 1.0, and `maxTemperature` 2.0. `sync:manifest` added it to `fallback.model`, `fallback.visionModel`, `fallback.priorityList`, and `context.summarizationModel` enums plus `CURATED_MODEL_IDS`, and bumped `MODELS_CACHE_VERSION` to 38. Hosted probe on 2026-12-04: `build.nvidia.com/thinkingmachines/inkling-2-small` resolves directly with `contextLength` 1,048,576, `max_tokens` max 131,072 (live endpoint allows `prompt_tokens + max_tokens <= 1,048,576`), `temperature` 0..2 (default 1), `top_p` (0, 1] (default 1), `presence_penalty`/`frequency_penalty` accepted, single and parallel native tool calls plus tool follow-ups without `reasoning_content` and trailing assistant messages all succeed with 200, and a 5th image (in one turn or across history) returns 422 `input rejected by content safety screening` (so `maxImagesPerRequest` is 4 despite `image.limit: 5` on the page). Top-level `reasoning_effort` exposes the documented `low|medium|high|xhigh|max` modes; the endpoint also accepts `none` and `minimal` (and ignores `chat_template_kwargs` thinking switches), but still emits `reasoning_content` for `none` whenever a system prompt or tools are present, so `none` maps to `low` and `modelAlwaysReasons` stays true for summarization and vision budgets. Resolves #80.
+
 ## [1.13.1] - 2026-11-25
 
 ### Removed

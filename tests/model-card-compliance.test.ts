@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { MODEL_LIST } from "../src/models/catalog";
+import { getModelAdapter } from "../src/models/adapters";
 import { NvidiaModelDiscoveryService } from "../src/models/discovery";
 import { getThinkingPartValue } from "../src/messages/parts";
 import { NimRequestBuilder } from "../src/provider/request-builder";
@@ -126,6 +127,42 @@ describe("NVIDIA model card compliance", () => {
     const prepared = await prepare("z-ai/glm-5.3-flash", { temperature: 1.7 });
 
     expect(prepared.requestBody.temperature).toBe(1);
+  });
+
+  // Inkling 2 Small documents temperature 0..2 (default 1) and top_p (0, 1] (default 1).
+  it("keeps Inkling 2 Small sampling within its documented ranges", async () => {
+    const prepared = await prepare("thinkingmachines/inkling-2-small", { temperature: 1.7 });
+
+    expect(prepared.requestBody.temperature).toBe(1.7);
+    expect(prepared.requestBody.top_p).toBe(1);
+    expect(prepared.requestBody.reasoning_effort).toBe("high");
+  });
+
+  it("caps Inkling 2 Small images at 4 per request", () => {
+    const image = (byte: number) => ({
+      mimeType: "image/png",
+      data: new Uint8Array([137, 80, 78, 71, byte]),
+    });
+    const inputMessages = makeChatMessages(
+      ...Array.from({ length: 6 }, (_, i) => ({
+        role: 1,
+        content: [new vscode.LanguageModelTextPart(`img ${i}`), image(i)],
+      })),
+    );
+
+    const result = NimRequestBuilder.convertMessagesWithProfile({
+      messages: inputMessages,
+      modelId: "thinkingmachines/inkling-2-small",
+      contextWindow: 1_048_576,
+      adapter: getModelAdapter("thinkingmachines/inkling-2-small"),
+      supportsVision: true,
+      toolsEnabled: false,
+    });
+
+    const imagesPerMessage = result.map((m) =>
+      Array.isArray(m.content) ? m.content.filter((p) => p.type === "image_url").length : 0,
+    );
+    expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
   });
 
   // On hosted NIM streaming, force_nonempty_content stops the endpoint from

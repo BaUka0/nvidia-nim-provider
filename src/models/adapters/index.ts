@@ -3,6 +3,7 @@ import { NimChatRequest } from "../../types";
 import { CatalogAdapterId, MODEL_LIST } from "../catalog";
 import { ModelAdapter, BaseModelAdapter, ModelAdapterCapabilityContract } from "./base";
 import { DeepSeekAdapter } from "./deepseek";
+import { InklingAdapter } from "./inkling";
 import { KimiAdapter } from "./kimi";
 import { NemotronAdapter } from "./nemotron";
 import { NemotronLightningAdapter } from "./nemotron-lightning";
@@ -30,6 +31,7 @@ class DefaultAdapter extends BaseModelAdapter {
 }
 
 const deepseekAdapter = new DeepSeekAdapter();
+const inklingAdapter = new InklingAdapter();
 const kimiAdapter = new KimiAdapter();
 const nemotronLightningAdapter = new NemotronLightningAdapter();
 const nemotronSuperVlAdapter = new NemotronSuperVlAdapter();
@@ -41,6 +43,7 @@ const stepfunAdapter = new StepfunAdapter();
 
 const ADAPTERS_BY_ID: Record<CatalogAdapterId, ModelAdapter> = {
   deepseek: deepseekAdapter,
+  inkling: inklingAdapter,
   kimi: kimiAdapter,
   nemotron: nemotronAdapter,
   "nemotron-super-vl": nemotronSuperVlAdapter,
@@ -54,6 +57,7 @@ const ADAPTERS_BY_ID: Record<CatalogAdapterId, ModelAdapter> = {
 /** Family regex for uncatalogued successor IDs only. Curated IDs never reach this list. */
 const FAMILY_ADAPTERS: ModelAdapter[] = [
   deepseekAdapter,
+  inklingAdapter,
   kimiAdapter,
   nemotronLightningAdapter,
   nemotronSuperVlAdapter,
