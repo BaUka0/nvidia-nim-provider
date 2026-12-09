@@ -92,6 +92,7 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     supportsTools: true,
     supportsVision: true,
     adapter: "mistral",
+    deprecationDate: "2026-12-14",
     maxImagesPerRequest: 8,
   },
   "moonshotai/kimi-k3.1-pro": {

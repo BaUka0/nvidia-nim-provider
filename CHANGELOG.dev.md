@@ -2,6 +2,12 @@
 
 Technical notes for contributors. User-facing notes live in `CHANGELOG.md`. Issue references belong here.
 
+## [Unreleased]
+
+### Deprecated
+
+- **Mistral Large 4 retirement date (`src/models/catalog.ts`).** Set `deprecationDate: "2026-12-14"` on `mistralai/mistral-large-4-1t-a52b` to match `build.nvidia.com/mistralai/mistral-large-4-1t-a52b` (`DEPRECATION` endpoint attribute `12/14/2026`; `deprecationNotice` announces deprecation on 12/14/2026 and shutdown on 12/15/2026 at 09:00 UTC). Read straight from `MODEL_LIST` at picker time, so `getCatalogDigest()` and `MODELS_CACHE_VERSION` stay unchanged. Resolves #83.
+
 ## [1.14.0] - 2026-12-04
 
 ### Added

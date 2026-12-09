@@ -2,6 +2,12 @@
 
 What changed for Copilot Chat users. Contributor notes live in `CHANGELOG.dev.md`.
 
+## [Unreleased]
+
+### Deprecated
+
+- Mistral Large 4 now shows a retirement countdown in the model picker. NVIDIA retires it on December 14, 2026 (with shutdown on December 15, 2026). Pick another model before then. If it is set as your backup, vision backup, or summarization model, change it in the Settings UI or `settings.json`.
+
 ## [1.14.0] - 2026-12-04
 
 ### Added
