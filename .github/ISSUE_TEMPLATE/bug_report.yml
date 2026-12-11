@@ -22,6 +22,7 @@ body:
       options:
         - "moonshotai/kimi-k3.1-pro"
         - "thinkingmachines/inkling-2-small"
+        - "thinkingmachines/inkling-2-mini"
         - "z-ai/glm-5.3-flash"
         - "stepfun-ai/step-5-preview"
         - "minimaxai/minimax-m3.1-flash"

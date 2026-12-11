@@ -135,41 +135,47 @@ describe("NVIDIA model card compliance", () => {
     expect(prepared.requestBody.temperature).toBe(1);
   });
 
-  // Inkling 2 Small documents temperature 0..2 (default 1) and top_p (0, 1] (default 1).
-  it("keeps Inkling 2 Small sampling within its documented ranges", async () => {
-    const prepared = await prepare("thinkingmachines/inkling-2-small", { temperature: 1.7 });
+  // Inkling 2 models document temperature 0..2 (default 1) and top_p (0, 1] (default 1).
+  it.each(["thinkingmachines/inkling-2-small", "thinkingmachines/inkling-2-mini"])(
+    "keeps %s sampling within its documented ranges",
+    async (modelId) => {
+      const prepared = await prepare(modelId, { temperature: 1.7 });
 
-    expect(prepared.requestBody.temperature).toBe(1.7);
-    expect(prepared.requestBody.top_p).toBe(1);
-    expect(prepared.requestBody.reasoning_effort).toBe("high");
-  });
+      expect(prepared.requestBody.temperature).toBe(1.7);
+      expect(prepared.requestBody.top_p).toBe(1);
+      expect(prepared.requestBody.reasoning_effort).toBe("high");
+    },
+  );
 
-  it("caps Inkling 2 Small images at 4 per request", () => {
-    const image = (byte: number) => ({
-      mimeType: "image/png",
-      data: new Uint8Array([137, 80, 78, 71, byte]),
-    });
-    const inputMessages = makeChatMessages(
-      ...Array.from({ length: 6 }, (_, i) => ({
-        role: 1,
-        content: [new vscode.LanguageModelTextPart(`img ${i}`), image(i)],
-      })),
-    );
+  it.each(["thinkingmachines/inkling-2-small", "thinkingmachines/inkling-2-mini"])(
+    "caps %s images at 4 per request",
+    (modelId) => {
+      const image = (byte: number) => ({
+        mimeType: "image/png",
+        data: new Uint8Array([137, 80, 78, 71, byte]),
+      });
+      const inputMessages = makeChatMessages(
+        ...Array.from({ length: 6 }, (_, i) => ({
+          role: 1,
+          content: [new vscode.LanguageModelTextPart(`img ${i}`), image(i)],
+        })),
+      );
 
-    const result = NimRequestBuilder.convertMessagesWithProfile({
-      messages: inputMessages,
-      modelId: "thinkingmachines/inkling-2-small",
-      contextWindow: 1_048_576,
-      adapter: getModelAdapter("thinkingmachines/inkling-2-small"),
-      supportsVision: true,
-      toolsEnabled: false,
-    });
+      const result = NimRequestBuilder.convertMessagesWithProfile({
+        messages: inputMessages,
+        modelId,
+        contextWindow: 1_048_576,
+        adapter: getModelAdapter(modelId),
+        supportsVision: true,
+        toolsEnabled: false,
+      });
 
-    const imagesPerMessage = result.map((m) =>
-      Array.isArray(m.content) ? m.content.filter((p) => p.type === "image_url").length : 0,
-    );
-    expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
-  });
+      const imagesPerMessage = result.map((m) =>
+        Array.isArray(m.content) ? m.content.filter((p) => p.type === "image_url").length : 0,
+      );
+      expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
+    },
+  );
 
   // Laguna XS 2.1 uses chat_template_kwargs.enable_thinking (top-level
   // reasoning_effort: "none" leaks </think> into content) and caps temperature at 1.

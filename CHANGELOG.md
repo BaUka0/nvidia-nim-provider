@@ -4,6 +4,10 @@ What changed for Copilot Chat users. Contributor notes live in `CHANGELOG.dev.md
 
 ## [Unreleased]
 
+### Added
+
+- Inkling 2 Mini from Thinking Machines Lab is in the model picker: compact 26.4B model with 1M context, up to 131,072 output tokens, tool calling, and image input. Reasoning effort can be `Low`, `Medium`, `High`, `XHigh`, or `Max` (`None` maps to `Low`). NVIDIA accepts up to 4 images per conversation for it, so older images past that are replaced with a short note instead of failing the request. It can also be picked as a backup, vision backup, or summarization model.
+
 ### Deprecated
 
 - Mistral Large 4 now shows a retirement countdown in the model picker. NVIDIA retires it on December 14, 2026 (with shutdown on December 15, 2026). Pick another model before then. If it is set as your backup, vision backup, or summarization model, change it in the Settings UI or `settings.json`.

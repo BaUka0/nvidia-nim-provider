@@ -83,7 +83,7 @@ describe("applyReasoningMode", () => {
     expect(request.reasoning_effort).toBe("none");
   });
 
-  it("exposes Inkling 2 Small reasoning effort modes and documented sampling limits", () => {
+  it("exposes Inkling 2 reasoning effort modes and documented sampling limits", () => {
     const adapter = getModelAdapter("thinkingmachines/inkling-2-small");
     const request: NimChatRequest = {
       model: "thinkingmachines/inkling-2-small",
@@ -112,6 +112,7 @@ describe("applyReasoningMode", () => {
     expect(request.reasoning_effort).toBe("low");
 
     expect(getModelAdapter("thinkingmachines/inkling-2-mini")).toBe(adapter);
+    expect(getModelAdapter("thinkingmachines/inkling-3-mini")).toBe(adapter);
   });
 
   it("toggles Laguna XS 2.1 reasoning through chat_template_kwargs.enable_thinking", () => {

@@ -222,6 +222,7 @@ describe("internal single-shot calls", () => {
     expect(modelAlwaysReasons("mistralai/mistral-large-4-1t-a52b")).toBe(true);
     expect(modelAlwaysReasons("minimaxai/minimax-m3.1-flash")).toBe(true);
     expect(modelAlwaysReasons("thinkingmachines/inkling-2-small")).toBe(true);
+    expect(modelAlwaysReasons("thinkingmachines/inkling-2-mini")).toBe(true);
 
     expect(modelAlwaysReasons(LIGHTNING)).toBe(false);
     expect(modelAlwaysReasons("moonshotai/kimi-k3.1-pro")).toBe(false);

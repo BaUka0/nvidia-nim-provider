@@ -142,6 +142,18 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     // a 5th returns 422 "input rejected by content safety screening".
     maxImagesPerRequest: 4,
   },
+  "thinkingmachines/inkling-2-mini": {
+    displayName: "Inkling 2 Mini",
+    contextWindow: 1048576,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: true,
+    adapter: "inkling",
+    // Build.nvidia.com OpenAPI schema documents a 4-image combined limit;
+    // hosted probe 2026-12-11 confirmed 5 images return 422
+    // "input rejected by content safety screening".
+    maxImagesPerRequest: 4,
+  },
 };
 
 export const FALLBACK_MODEL_ID = "nvidia/nemotron-3.5-lightning-30b-a3b";

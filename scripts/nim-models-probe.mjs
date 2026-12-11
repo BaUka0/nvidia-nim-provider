@@ -8,6 +8,7 @@ const CURATED_MODEL_IDS = new Set([
   "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "poolside/laguna-xs-2.1",
   "stepfun-ai/step-5-preview",
+  "thinkingmachines/inkling-2-mini",
   "thinkingmachines/inkling-2-small",
   "z-ai/glm-5.3-flash",
 ]);

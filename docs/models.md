@@ -14,12 +14,13 @@ Overview of curated NVIDIA NIM models, capability matrix, model characteristics,
 | **Step 5 Preview** | `Step 5 Preview` | **29** | 1,048,576 | 262,144 | Always on | Yes | StepFun preview with tools and image input |
 | **GLM 5.3 Flash** | `GLM 5.3 Flash` | **28** | 1,048,576 | 131,072 | `Low`, `High`, `Max` | Yes | Fast multimodal reasoning, code generation, instant response in `Low` |
 | **Mistral Large 4** | `Mistral Large 4` | **26** | 1,048,576 | 262,144 | `Low`, `Medium`, `High` | Yes | Large multimodal MoE for agentic coding, document and image analysis |
+| **Inkling 2 Mini** | `Inkling 2 Mini` | **20** | 1,048,576 | 131,072 | `Low` to `Max` | Yes | Compact looped multimodal MoE for fast agentic coding, reasoning, and tool use |
 | **Nemotron 3.5 Super VL** | `Nemotron 3.5 Super VL` | **14** | 1,048,576 | 131,072 | `None`, `Low`, `High` | Yes | Coding, tools, and image input; default vision fallback |
 | **Nemotron 3 Ultra** | `Nemotron 3 Ultra` | **12** | 1,000,000 | 32,768 | `None`, `Medium`, `High` | No | Heavy multi-step reasoning, system design, enterprise docs |
 | **Nemotron 3.5 Lightning** | `Nemotron 3.5 Lightning` | **6** | 1,000,000 | 32,768 | `None`, `Medium`, `High`, `XHigh` | No | Fast agentic turns; default text fallback and summarizer |
 | **Laguna XS 2.1** | `Laguna XS 2.1` | N/A | 262,144 | 65,536 | `None`, `On` | No | Fast 33B/3B-active MoE for agentic coding and terminal workflows |
 
-Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04).
+Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04; Inkling 2 Mini checked 2026-12-11).
 
 ---
 
@@ -28,6 +29,8 @@ Intelligence Index values are from the Artificial Analysis Intelligence Index v5
 **Kimi K3.1 Pro.** Moonshot AI's successor to Kimi K3: a 2.8T/104B-active MoE with 1M context, tool calling, and image input. The extension caps output at 65,536 tokens. Reasoning shows in the Thinking block. Reasoning: `None` (off), `Low`, `High`, `Max`. NVIDIA accepts up to 10 images per conversation, so older images past that are replaced with a short note.
 
 **Inkling 2 Small.** Thinking Machines Lab's multimodal MoE model (594B total, 17B active) with 1M context, up to 131,072 output tokens, tool calling, and image input. Reasoning shows in the Thinking block at the selected effort level (`Low`, `Medium`, `High`, `XHigh`, `Max`; default `High`). Because the model still reasons on system-prompted and tool turns even when told not to, `None` maps to `Low`. NVIDIA accepts up to 4 images per conversation, so older images past that are replaced with a short note.
+
+**Inkling 2 Mini.** Thinking Machines Lab's compact looped multimodal MoE model (26.4B total, 3.4B active / 5.4B effective active across its three loop passes) with 1M context, up to 131,072 output tokens, tool calling, and image input. Output shares the 1M window with input, so the extension caps output at 131,072 tokens. Reasoning shows in the Thinking block at the selected effort level (`Low`, `Medium`, `High`, `XHigh`, `Max`; default `High`). Because the model still reasons even when given `none`, `None` maps to `Low`. NVIDIA accepts up to 4 images per conversation, so older images past that are replaced with a short note.
 
 **GLM 5.3 Flash.** Fast multimodal reasoning model with 1M context and up to 131,072 output tokens. Reasoning: `Low` (instant answer), `High`, `Max`.
 
@@ -59,5 +62,5 @@ Reasoning is on by default: `High` for most models, `Medium` on Nemotron 3.5 Lig
 1. Per model: choose **Reasoning Mode** next to the model in the Copilot model picker. This choice wins over the setting.
 2. As the default for all models: `nvidia-nim.reasoning.mode` in the VS Code Settings UI or `settings.json`. It becomes the preselected Reasoning Mode in the picker. A model without that mode uses its closest one, and once you set it, it applies to Lightning too.
 
-Summaries of long conversations and image analysis run with reasoning off whenever the model supports it, so their short replies are not used up by thinking. Models that cannot switch reasoning off completely (Step 5 Preview, Mistral Large 4, MiniMax M3.1 Flash, and Inkling 2 Small) automatically get a larger output budget for those calls, though models that can turn reasoning off (like Nemotron 3.5 Lightning or Laguna XS 2.1) stay faster choices for `nvidia-nim.context.summarizationModel`.
+Summaries of long conversations and image analysis run with reasoning off whenever the model supports it, so their short replies are not used up by thinking. Models that cannot switch reasoning off completely (Step 5 Preview, Mistral Large 4, MiniMax M3.1 Flash, Inkling 2 Small, and Inkling 2 Mini) automatically get a larger output budget for those calls, though models that can turn reasoning off (like Nemotron 3.5 Lightning or Laguna XS 2.1) stay faster choices for `nvidia-nim.context.summarizationModel`.
 
