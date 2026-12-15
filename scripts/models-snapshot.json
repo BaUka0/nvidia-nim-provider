@@ -140,6 +140,11 @@
     "created": 735790403
   },
   {
+    "id": "qwen/qwen4-35b-a3b",
+    "owned_by": "qwen",
+    "created": 735790403
+  },
+  {
     "id": "snowflake/arctic-embed-l",
     "owned_by": "snowflake",
     "created": 735790403
