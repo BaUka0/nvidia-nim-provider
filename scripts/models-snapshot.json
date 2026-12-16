@@ -25,11 +25,6 @@
     "created": 735790403
   },
   {
-    "id": "mistralai/mistral-large-4-1t-a52b",
-    "owned_by": "mistralai",
-    "created": 735790403
-  },
-  {
     "id": "moonshotai/kimi-k3.1-pro",
     "owned_by": "moonshotai",
     "created": 735790403
@@ -90,7 +85,7 @@
     "created": 735790403
   },
   {
-    "id": "nvidia/nemotron-3.5-content-safety",
+    "id": "nvidia/nemotron-3.5-decision-8b",
     "owned_by": "nvidia",
     "created": 735790403
   },
