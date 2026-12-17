@@ -350,9 +350,9 @@ describe("NimRequestBuilder.convertMessagesWithProfile", () => {
 
     const result = NimRequestBuilder.convertMessagesWithProfile({
       messages: inputMessages,
-      modelId: "mistralai/mistral-large-4-1t-a52b",
+      modelId: "stepfun-ai/step-5-preview",
       contextWindow: 1048576,
-      adapter: getModelAdapter("mistralai/mistral-large-4-1t-a52b"),
+      adapter: getModelAdapter("stepfun-ai/step-5-preview"),
       supportsVision: true,
       toolsEnabled: false,
     });
@@ -393,9 +393,9 @@ describe("NimRequestBuilder.convertMessagesWithProfile", () => {
 
     const result = NimRequestBuilder.convertMessagesWithProfile({
       messages: inputMessages,
-      modelId: "mistralai/mistral-large-4-1t-a52b",
+      modelId: "stepfun-ai/step-5-preview",
       contextWindow: 1048576,
-      adapter: getModelAdapter("mistralai/mistral-large-4-1t-a52b"),
+      adapter: getModelAdapter("stepfun-ai/step-5-preview"),
       supportsVision: true,
       toolsEnabled: true,
     });

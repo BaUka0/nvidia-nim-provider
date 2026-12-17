@@ -47,6 +47,7 @@ export type CatalogAdapterId =
   | "nemotron-lightning"
   | "minimax"
   | "mistral"
+  | "qwen"
   | "glm"
   | "stepfun";
 
@@ -85,16 +86,6 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     adapter: "minimax",
     maxImagesPerRequest: 8,
   },
-  "mistralai/mistral-large-4-1t-a52b": {
-    displayName: "Mistral Large 4",
-    contextWindow: 1048576,
-    maxOutputTokens: 262144,
-    supportsTools: true,
-    supportsVision: true,
-    adapter: "mistral",
-    deprecationDate: "2026-12-14",
-    maxImagesPerRequest: 8,
-  },
   "moonshotai/kimi-k3.1-pro": {
     displayName: "Kimi K3.1 Pro",
     contextWindow: 1048576,
@@ -113,6 +104,17 @@ export const MODEL_LIST: Record<string, NvidiaModelCatalogEntry> = {
     supportsTools: true,
     supportsVision: false,
     adapter: "laguna",
+  },
+  "qwen/qwen4-35b-a3b": {
+    displayName: "Qwen 4 35B A3B",
+    contextWindow: 1048576,
+    maxOutputTokens: 131072,
+    supportsTools: true,
+    supportsVision: true,
+    adapter: "qwen",
+    // Hosted probe 2026-12-17: 4 images pass (single-turn and across history),
+    // a 5th returns 422 "input rejected by content safety screening".
+    maxImagesPerRequest: 4,
   },
   "z-ai/glm-5.3-flash": {
     displayName: "GLM 5.3 Flash",

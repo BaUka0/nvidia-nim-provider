@@ -39,7 +39,7 @@ function formBody({
     "",
     "### Active Model",
     "",
-    "mistralai/mistral-large-4-1t-a52b",
+    "moonshotai/kimi-k3.1-pro",
     "",
     "### Last Turn Report",
     "",
@@ -397,7 +397,7 @@ describe("issue report check: titles", () => {
     '[Bug]:       "errorMessage": "[INVALID_REQUEST] NVIDIA NIM rejected the request.\nDetails: HTTP 400: {\\"message\\":\\"Invalid request\\",\\"type\\":\\"Bad Request\\",\\"code\\":400}"';
   const errorTurn = {
     outcome: "error",
-    modelId: "mistralai/mistral-large-4-1t-a52b",
+    modelId: "moonshotai/kimi-k3.1-pro",
     requestTail: "tool_result",
     errorKind: "invalid_request",
     errorMessage:
@@ -410,7 +410,7 @@ describe("issue report check: titles", () => {
     turns: [
       {
         outcome: "ok",
-        modelId: "mistralai/mistral-large-4-1t-a52b",
+        modelId: "moonshotai/kimi-k3.1-pro",
         requestTail: "user",
         emittedToolCalls: [
           { id: "a", name: "view_image" },
@@ -427,7 +427,7 @@ describe("issue report check: titles", () => {
   const modelNames = loadModelNames();
 
   it("reads model display names from the catalog", () => {
-    expect(modelNames["mistralai/mistral-large-4-1t-a52b"]).toBe("Mistral Large 4");
+    expect(modelNames["moonshotai/kimi-k3.1-pro"]).toBe("Kimi K3.1 Pro");
   });
 
   it("flags pasted error messages and empty titles, not plain descriptions", () => {
@@ -440,7 +440,7 @@ describe("issue report check: titles", () => {
 
   it("describes the last failed turn and the tools it answered", () => {
     expect(describeFailure(report)).toEqual({
-      modelId: "mistralai/mistral-large-4-1t-a52b",
+      modelId: "moonshotai/kimi-k3.1-pro",
       code: "INVALID_REQUEST",
       status: "400",
       tools: ["view_image"],
@@ -451,7 +451,7 @@ describe("issue report check: titles", () => {
   it("builds a title from the report", () => {
     const failure = describeFailure(report);
     expect(buildTitle({ failure, title: dumpTitle, activeModel: "", modelNames })).toBe(
-      "[Bug]: Mistral Large 4 fails with INVALID_REQUEST (HTTP 400) after view_image",
+      "[Bug]: Kimi K3.1 Pro fails with INVALID_REQUEST (HTTP 400) after view_image",
     );
   });
 
@@ -459,10 +459,10 @@ describe("issue report check: titles", () => {
     expect(
       buildTitle({
         title: dumpTitle,
-        activeModel: "mistralai/mistral-large-4-1t-a52b",
+        activeModel: "moonshotai/kimi-k3.1-pro",
         modelNames,
       }),
-    ).toBe("[Bug]: Mistral Large 4 fails with INVALID_REQUEST (HTTP 400)");
+    ).toBe("[Bug]: Kimi K3.1 Pro fails with INVALID_REQUEST (HTTP 400)");
     expect(
       buildTitle({ title: "[Bug]: ", activeModel: "Other / Not sure / General issue", modelNames }),
     ).toBeUndefined();
@@ -484,7 +484,7 @@ describe("issue report check: titles", () => {
         "update",
         expect.objectContaining({
           issue_number: 7,
-          title: "[Bug]: Mistral Large 4 fails with INVALID_REQUEST (HTTP 400) after view_image",
+          title: "[Bug]: Kimi K3.1 Pro fails with INVALID_REQUEST (HTTP 400) after view_image",
         }),
       ],
     ]);
@@ -499,7 +499,7 @@ describe("issue report check: titles", () => {
     });
     await run({ github, context, core, fetchImpl: makeFetch(), modelNames });
     expect(calls.map(([name]) => name)).toEqual(["update"]);
-    expect(calls[0][1].title).toBe("[Bug]: Mistral Large 4 fails with INVALID_REQUEST (HTTP 400)");
+    expect(calls[0][1].title).toBe("[Bug]: Kimi K3.1 Pro fails with INVALID_REQUEST (HTTP 400)");
   });
 
   it("keeps a title someone wrote by hand", async () => {

@@ -143,6 +143,41 @@ describe("applyReasoningMode", () => {
     expect(getModelAdapter("poolside/laguna-s-2.1")).toBe(adapter);
   });
 
+  it("exposes Qwen 4 reasoning effort modes and maps unsupported levels safely", () => {
+    const adapter = getModelAdapter("qwen/qwen4-35b-a3b");
+    const request: NimChatRequest = {
+      model: "qwen/qwen4-35b-a3b",
+      messages: [],
+    };
+
+    expect(adapter.supportedReasoningModes).toEqual(["none", "low", "high", "xhigh"]);
+    expect(adapter.getProfile({ toolsEnabled: true })).toMatchObject({
+      defaultTemperature: 1,
+      defaultTopP: 0.95,
+      topPSupported: true,
+      maxTemperature: 1,
+    });
+
+    adapter.applyReasoningMode!(request, "none");
+    expect(request.reasoning_effort).toBe("none");
+    expect(request.chat_template_kwargs).toBeUndefined();
+
+    adapter.applyReasoningMode!(request, "medium");
+    expect(request.reasoning_effort).toBe("low");
+
+    adapter.applyReasoningMode!(request, "high");
+    expect(request.reasoning_effort).toBe("high");
+
+    adapter.applyReasoningMode!(request, "xhigh");
+    expect(request.reasoning_effort).toBe("xhigh");
+
+    adapter.applyReasoningMode!(request, "max");
+    expect(request.reasoning_effort).toBe("xhigh");
+
+    expect(getModelAdapter("qwen/qwen4-235b-a22b")).toBe(adapter);
+    expect(getModelAdapter("qwen4-35b-a3b")).toBe(adapter);
+  });
+
   it("exposes MiniMax M3.1 Flash reasoning effort modes in chat_template_kwargs", () => {
     const adapter = getModelAdapter("minimaxai/minimax-m3.1-flash");
     const request: NimChatRequest = {

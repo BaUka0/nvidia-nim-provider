@@ -17,6 +17,7 @@ import { NemotronLightningAdapter } from "./nemotron-lightning";
 import { NemotronSuperVlAdapter } from "./nemotron-super";
 import { MinimaxAdapter } from "./minimax";
 import { MistralAdapter } from "./mistral";
+import { QwenAdapter } from "./qwen";
 import { GlmAdapter } from "./glm";
 import { StepfunAdapter } from "./stepfun";
 
@@ -46,6 +47,7 @@ const nemotronSuperVlAdapter = new NemotronSuperVlAdapter();
 const nemotronAdapter = new NemotronAdapter();
 const minimaxAdapter = new MinimaxAdapter();
 const mistralAdapter = new MistralAdapter();
+const qwenAdapter = new QwenAdapter();
 const glmAdapter = new GlmAdapter();
 const stepfunAdapter = new StepfunAdapter();
 
@@ -59,6 +61,7 @@ const ADAPTERS_BY_ID: Record<CatalogAdapterId, ModelAdapter> = {
   "nemotron-lightning": nemotronLightningAdapter,
   minimax: minimaxAdapter,
   mistral: mistralAdapter,
+  qwen: qwenAdapter,
   glm: glmAdapter,
   stepfun: stepfunAdapter,
 };
@@ -74,6 +77,7 @@ const FAMILY_ADAPTERS: ModelAdapter[] = [
   nemotronAdapter,
   minimaxAdapter,
   mistralAdapter,
+  qwenAdapter,
   glmAdapter,
   stepfunAdapter,
 ];

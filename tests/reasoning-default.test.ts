@@ -211,6 +211,9 @@ describe("internal single-shot calls", () => {
     expect(
       withReasoningOff({ model: "moonshotai/kimi-k3.1-pro", messages: [] }).reasoning_effort,
     ).toBe("none");
+    expect(withReasoningOff({ model: "qwen/qwen4-35b-a3b", messages: [] }).reasoning_effort).toBe(
+      "none",
+    );
     expect(withReasoningOff({ model: "unknown/model", messages: [] })).toEqual({
       model: "unknown/model",
       messages: [],
@@ -226,6 +229,7 @@ describe("internal single-shot calls", () => {
 
     expect(modelAlwaysReasons(LIGHTNING)).toBe(false);
     expect(modelAlwaysReasons("moonshotai/kimi-k3.1-pro")).toBe(false);
+    expect(modelAlwaysReasons("qwen/qwen4-35b-a3b")).toBe(false);
     expect(modelAlwaysReasons(LAGUNA)).toBe(false);
   });
 

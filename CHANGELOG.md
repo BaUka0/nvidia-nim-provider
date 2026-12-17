@@ -2,6 +2,16 @@
 
 What changed for Copilot Chat users. Contributor notes live in `CHANGELOG.dev.md`.
 
+## [Unreleased]
+
+### Added
+
+- Qwen 4 35B A3B is in the model picker: compact 35B/3B-active multimodal model with 1M context, up to 131,072 output tokens, tool calling, and image input. Reasoning can be `None` (off), `Low`, `High`, or `XHigh`. NVIDIA accepts up to 4 images per conversation for it, so older images past that are replaced with a short note instead of failing the request. It can also be picked as a backup, vision backup, or summarization model.
+
+### Removed
+
+- Mistral Large 4 is removed from the model list. NVIDIA retired it on December 15, 2026, and it is no longer available. If it was set as your backup, vision backup, or summarization model, the default model is used instead; pick another one in the Settings UI or `settings.json` if you prefer.
+
 ## [1.15.0] - 2026-12-11
 
 ### Added

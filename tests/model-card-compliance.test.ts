@@ -54,8 +54,8 @@ describe("NVIDIA model card compliance", () => {
     expect(MODEL_LIST["nvidia/nemotron-3.5-lightning-30b-a3b"].maxOutputTokens).toBe(32768);
   });
 
-  it("sends the full 262144 max_tokens for Mistral Large 4", async () => {
-    const id = "mistralai/mistral-large-4-1t-a52b";
+  it("sends the full 262144 max_tokens for Step 5 Preview", async () => {
+    const id = "stepfun-ai/step-5-preview";
     expect(MODEL_LIST[id].maxOutputTokens).toBe(262144);
 
     const discovery = new NvidiaModelDiscoveryService(makeSecrets(), "test-ua");
@@ -67,7 +67,7 @@ describe("NVIDIA model card compliance", () => {
     const prepared = await NimRequestBuilder.prepareRequest({
       model: makeModel({
         id,
-        name: "Mistral Large 4",
+        name: "Step 5 Preview",
         maxInputTokens: info.maxInputTokens,
         maxOutputTokens: info.maxOutputTokens,
       }),
@@ -147,35 +147,36 @@ describe("NVIDIA model card compliance", () => {
     },
   );
 
-  it.each(["thinkingmachines/inkling-2-small", "thinkingmachines/inkling-2-mini"])(
-    "caps %s images at 4 per request",
-    (modelId) => {
-      const image = (byte: number) => ({
-        mimeType: "image/png",
-        data: new Uint8Array([137, 80, 78, 71, byte]),
-      });
-      const inputMessages = makeChatMessages(
-        ...Array.from({ length: 6 }, (_, i) => ({
-          role: 1,
-          content: [new vscode.LanguageModelTextPart(`img ${i}`), image(i)],
-        })),
-      );
+  it.each([
+    "thinkingmachines/inkling-2-small",
+    "thinkingmachines/inkling-2-mini",
+    "qwen/qwen4-35b-a3b",
+  ])("caps %s images at 4 per request", (modelId) => {
+    const image = (byte: number) => ({
+      mimeType: "image/png",
+      data: new Uint8Array([137, 80, 78, 71, byte]),
+    });
+    const inputMessages = makeChatMessages(
+      ...Array.from({ length: 6 }, (_, i) => ({
+        role: 1,
+        content: [new vscode.LanguageModelTextPart(`img ${i}`), image(i)],
+      })),
+    );
 
-      const result = NimRequestBuilder.convertMessagesWithProfile({
-        messages: inputMessages,
-        modelId,
-        contextWindow: 1_048_576,
-        adapter: getModelAdapter(modelId),
-        supportsVision: true,
-        toolsEnabled: false,
-      });
+    const result = NimRequestBuilder.convertMessagesWithProfile({
+      messages: inputMessages,
+      modelId,
+      contextWindow: 1_048_576,
+      adapter: getModelAdapter(modelId),
+      supportsVision: true,
+      toolsEnabled: false,
+    });
 
-      const imagesPerMessage = result.map((m) =>
-        Array.isArray(m.content) ? m.content.filter((p) => p.type === "image_url").length : 0,
-      );
-      expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
-    },
-  );
+    const imagesPerMessage = result.map((m) =>
+      Array.isArray(m.content) ? m.content.filter((p) => p.type === "image_url").length : 0,
+    );
+    expect(imagesPerMessage).toEqual([0, 0, 1, 1, 1, 1]);
+  });
 
   // Laguna XS 2.1 uses chat_template_kwargs.enable_thinking (top-level
   // reasoning_effort: "none" leaks </think> into content) and caps temperature at 1.
@@ -186,6 +187,17 @@ describe("NVIDIA model card compliance", () => {
     expect(prepared.requestBody.top_p).toBe(0.95);
     expect(prepared.requestBody.chat_template_kwargs).toEqual({ enable_thinking: true });
     expect(prepared.requestBody).not.toHaveProperty("reasoning_effort");
+  });
+
+  // Qwen 4 35B A3B documents temperature 0..1 on build.nvidia.com, uses top-level
+  // reasoning_effort (`none`, `low`, `high`, `xhigh`), and defaults to temperature 1 / top_p 0.95.
+  it("sends top-level reasoning_effort for Qwen 4 35B A3B and clamps temperature to 1", async () => {
+    const prepared = await prepare("qwen/qwen4-35b-a3b", { temperature: 1.7 });
+
+    expect(prepared.requestBody.temperature).toBe(1);
+    expect(prepared.requestBody.top_p).toBe(0.95);
+    expect(prepared.requestBody.reasoning_effort).toBe("high");
+    expect(prepared.requestBody).not.toHaveProperty("chat_template_kwargs");
   });
 
   // On hosted NIM streaming, force_nonempty_content stops the endpoint from

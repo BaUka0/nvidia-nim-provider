@@ -57,6 +57,15 @@ const deepSeekReasoningCases: ReasoningModeCase[] = [
   },
 ];
 
+const mistralReasoningCases: ReasoningModeCase[] = [
+  { mode: "none", expectedFields: { reasoning_effort: "low" } },
+  ...["low", "medium", "high"].map((mode) => ({
+    mode,
+    expectedFields: { reasoning_effort: mode },
+  })),
+  { mode: "max", expectedFields: { reasoning_effort: "high" } },
+];
+
 const CAPABILITY_MATRIX: CapabilityMatrixCase[] = [
   {
     modelId: "nvidia/nemotron-3-ultra-550b-a55b",
@@ -148,24 +157,6 @@ const CAPABILITY_MATRIX: CapabilityMatrixCase[] = [
     thinkTag: "mm:think",
   },
   {
-    modelId: "mistralai/mistral-large-4-1t-a52b",
-    reasoningModes: ["low", "medium", "high"],
-    reasoningCases: [
-      { mode: "none", expectedFields: { reasoning_effort: "low" } },
-      ...["low", "medium", "high"].map((mode) => ({
-        mode,
-        expectedFields: { reasoning_effort: mode },
-      })),
-      { mode: "max", expectedFields: { reasoning_effort: "high" } },
-    ],
-    reasoningParameterFormat: "reasoning_effort",
-    toolCallProtocol: "native-and-text",
-    reasoningRouting: "isolated",
-    contentOnlyMode: "low",
-    contentOnlyRouting: "text",
-    thinkTag: "think",
-  },
-  {
     modelId: "moonshotai/kimi-k3.1-pro",
     // "none" turns thinking off on the hosted endpoint; xhigh maps onto max.
     reasoningModes: ["none", "low", "high", "max"],
@@ -192,6 +183,25 @@ const CAPABILITY_MATRIX: CapabilityMatrixCase[] = [
       { mode: "high", expectedFields: { chat_template_kwargs: { enable_thinking: true } } },
     ],
     reasoningParameterFormat: "chat_template_kwargs",
+    toolCallProtocol: "native-and-text",
+    reasoningRouting: "isolated",
+    contentOnlyMode: "none",
+    contentOnlyRouting: "text",
+    thinkTag: "think",
+  },
+  {
+    modelId: "qwen/qwen4-35b-a3b",
+    // "none" turns thinking off; medium maps to low and max maps to xhigh.
+    reasoningModes: ["none", "low", "high", "xhigh"],
+    reasoningCases: [
+      { mode: "none", expectedFields: { reasoning_effort: "none" } },
+      { mode: "low", expectedFields: { reasoning_effort: "low" } },
+      { mode: "medium", expectedFields: { reasoning_effort: "low" } },
+      { mode: "high", expectedFields: { reasoning_effort: "high" } },
+      { mode: "xhigh", expectedFields: { reasoning_effort: "xhigh" } },
+      { mode: "max", expectedFields: { reasoning_effort: "xhigh" } },
+    ],
+    reasoningParameterFormat: "reasoning_effort",
     toolCallProtocol: "native-and-text",
     reasoningRouting: "isolated",
     contentOnlyMode: "none",
@@ -343,6 +353,28 @@ describe("curated model capability matrix", () => {
     "uncatalogued DeepSeek ID sends exact reasoning fields for $mode",
     ({ mode, expectedFields }) => {
       const request: NimChatRequest = { model: "deepseek-ai/deepseek-v4-flash", messages: [] };
+      getModelAdapter(request.model).applyReasoningMode!(request, mode);
+      expect(getReasoningFields(request)).toEqual(expectedFields);
+    },
+  );
+
+  // No Mistral model is curated right now; the family regex still routes a
+  // Mistral successor ID to MistralAdapter and its reasoning_effort levels.
+  it("routes an uncatalogued Mistral ID to the Mistral adapter contract", () => {
+    const modelId = "mistralai/mistral-large-5";
+    expect(MODEL_LIST[modelId]).toBeUndefined();
+    expect(getModelCapabilityContract(modelId)).toEqual({
+      reasoningModes: ["low", "medium", "high"],
+      reasoningParameterFormat: "reasoning_effort",
+      toolCallProtocol: "native-and-text",
+      reasoningRouting: "isolated",
+    });
+  });
+
+  it.each(mistralReasoningCases)(
+    "uncatalogued Mistral ID sends exact reasoning fields for $mode",
+    ({ mode, expectedFields }) => {
+      const request: NimChatRequest = { model: "mistralai/mistral-large-5", messages: [] };
       getModelAdapter(request.model).applyReasoningMode!(request, mode);
       expect(getReasoningFields(request)).toEqual(expectedFields);
     },

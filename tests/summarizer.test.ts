@@ -384,10 +384,11 @@ describe("summarizeOldMessages", () => {
   });
 
   it.each([
-    ["mistralai/mistral-large-4-1t-a52b", 16384],
+    ["thinkingmachines/inkling-2-small", 16384],
     ["stepfun-ai/step-5-preview", 16384],
     ["minimaxai/minimax-m3.1-flash", 16384],
     ["nvidia/nemotron-3.5-lightning-30b-a3b", 4096],
+    ["qwen/qwen4-35b-a3b", 4096],
   ])(
     "sets max_tokens for %s to %i so always-reasoning models are not starved",
     async (modelId, expectedMaxTokens) => {

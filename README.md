@@ -19,7 +19,7 @@ Direct access to NVIDIA NIM reasoning models inside GitHub Copilot Chat. No prox
 
 </div>
 
-NVIDIA provides free API on [build.nvidia.com](https://build.nvidia.com/models). You can run Kimi, Inkling, Laguna, Nemotron, GLM, Mistral, and MiniMax directly inside Copilot without any monthly provider subscription.
+NVIDIA provides free API on [build.nvidia.com](https://build.nvidia.com/models). You can run Kimi, Inkling, Laguna, Nemotron, GLM, Qwen, and MiniMax directly inside Copilot without any monthly provider subscription.
 
 ---
 
@@ -56,14 +56,14 @@ The extension connects to official NVIDIA NIM endpoints (`https://integrate.api.
 | **MiniMax M3.1 Flash** | **29** | 262K | `Low` to `Max` | Yes | Yes | Fast multimodal MoE for agentic coding and visual input |
 | **Step 5 Preview** | **29** | 1M | Always on | Yes | Yes | StepFun preview; reasoning cannot be turned off |
 | **GLM 5.3 Flash** | **28** | 1M | `Low`, `High`, `Max` | Yes | Yes | Fast multimodal reasoning, code generation, instant response in `Low` |
-| **Mistral Large 4** | **26** | 1M | `Low`, `Medium`, `High` | Yes | Yes | Large multimodal MoE for agentic coding and document analysis |
+| **Qwen 4 35B A3B** | **25** | 1M | `None`, `Low`, `High`, `XHigh` | Yes | Yes | Compact 35B/3B-active multimodal MoE for agentic coding, reasoning, and tool use |
 | **Inkling 2 Mini** | **20** | 1M | `Low` to `Max` | Yes | Yes | Compact looped multimodal MoE (26.4B/5.4B effective) for fast agentic coding and tool use |
 | **Nemotron 3.5 Super VL** | **14** | 1M | `None`, `Low`, `High` | Yes | Yes | Coding, tools, and image input; default vision fallback |
 | **Nemotron 3 Ultra** | **12** | 1M | `None`, `Medium`, `High` | Yes | No | Heavy multi-step reasoning, technical docs |
 | **Nemotron 3.5 Lightning** | **6** | 1M | `None`, `Medium`, `High`, `XHigh` | Yes | No | Fast agentic turns; default text fallback and summarizer |
 | **Laguna XS 2.1** | N/A | 262K | `None`, `On` | Yes | No | Fast 33B/3B-active MoE for agentic coding and terminal workflows |
 
-Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04; Inkling 2 Mini checked 2026-12-11).
+Intelligence Index values are from the Artificial Analysis Intelligence Index v5 (checked 2026-11-07; Inkling 2 Small checked 2026-12-04; Inkling 2 Mini checked 2026-12-11; Qwen 4 35B A3B checked 2026-12-17).
 
 Reasoning is on by default: `High`, `Medium` on Nemotron 3.5 Lightning, or `On` on Laguna XS 2.1. Step 5 Preview always reasons and has no Reasoning Mode. Change it per model with Reasoning Mode in the model picker, or for all models with `nvidia-nim.reasoning.mode`. Copilot agent sessions offer the reasoning level as well; Context Size is available in local chat sessions only.
 
